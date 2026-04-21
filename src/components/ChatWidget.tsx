@@ -774,7 +774,7 @@ export function ChatWidget() {
   // Helper function to send WebSocket event to admin dashboard
   const sendAdminEvent = (eventType: string, eventData: any) => {
     try {
-      fetch('http://localhost:8000/api/admin-event', {
+      fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/admin-event`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1040,7 +1040,7 @@ export function ChatWidget() {
       const timeoutId = setTimeout(() => controller.abort(), 60000); // 60 second timeout
 
       // HARD RESET: Use /api/v3/chat for deterministic flow
-      const response = await fetch('http://localhost:8000/api/v3/chat', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/v3/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -1419,7 +1419,7 @@ export function ChatWidget() {
       if (error.name === 'AbortError') {
         errorContent = 'The request took too long. The AI is processing - please wait a moment and try again.';
       } else if (error.message?.includes('Failed to fetch')) {
-        errorContent = 'Cannot connect to the server. Please make sure the backend is running on http://localhost:8000';
+        errorContent = 'Cannot connect to the server. Please make sure the backend is running.';
       }
 
       const errorMessage: Message = {
@@ -1519,12 +1519,16 @@ export function ChatWidget() {
       formData.append('session_id', sessionId);
       formData.append('document_count', newDocs.length.toString());
 
-      const response = await fetch('http://localhost:8000/api/upload', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/upload`, {
         method: 'POST',
         body: formData,
       });
 
       const data = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(data.detail || `Server error: ${response.status}`);
+      }
 
       // Clean and format the response text
       const cleanText = (text: string): string => {
@@ -1773,7 +1777,7 @@ export function ChatWidget() {
     if (confirm('Start a new conversation? This will clear the current chat.')) {
       try {
         // HARD RESET: Use v3 reset endpoint
-        await fetch('http://localhost:8000/api/v3/reset-session', {
+        await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/v3/reset-session`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

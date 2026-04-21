@@ -38,3 +38,7 @@ src/backend/stage_states/
 
 # Cache
 .cache/
+
+# Videos
+*.mov
+*.mp4

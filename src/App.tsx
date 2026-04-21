@@ -13,11 +13,13 @@ import { About } from './pages/About';
 import { Contact } from './pages/Contact';
 import { FAQs } from './pages/FAQs';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { DisclaimerBanner } from './components/DisclaimerBanner';
 
 export default function App() {
   return (
     <AuthProvider>
       <Router>
+        <DisclaimerBanner />
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<LandingPage />} />

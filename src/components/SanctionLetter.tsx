@@ -101,7 +101,7 @@ export const SanctionLetter: React.FC<SanctionLetterProps> = ({ customerName, lo
                 const formData = new FormData();
                 formData.append('file', pdfBlob, 'sanction_letter.pdf');
 
-                fetch(`http://localhost:8000/api/upload-sanction/${sessionId}`, {
+                fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/upload-sanction/${sessionId}`, {
                     method: 'POST',
                     body: formData
                 }).catch(err => console.error('Background upload failed:', err));

@@ -253,7 +253,7 @@ export function AdminDashboard() {
   // Fetch sessions from backend - stable callback that doesn't depend on selectedSession
   const fetchSessions = useCallback(async () => {
     try {
-      const response = await fetch('http://localhost:8000/admin/sessions');
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/admin/sessions`);
       if (response.ok) {
         const data = await response.json();
         setSessions(data.sessions || []);
@@ -979,7 +979,7 @@ function VerificationDataPanel({ state }: { state: V3AdminState | null }) {
                   </span>
                 </div>
                 <a
-                  href={`http://localhost:8000/api/download-document/${state.session_id}`}
+                  href={`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/download-document/${state.session_id}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-2.5 py-1 text-xs font-medium text-blue-600 bg-white border border-blue-200 hover:bg-blue-50 hover:border-blue-300 transition-all rounded shadow-sm flex items-center gap-1 cursor-pointer z-50 relative pointer-events-auto"
@@ -1296,7 +1296,7 @@ function UnderwritingDecisionPanel({ state }: { state: V3AdminState | null }) {
 function ArtifactsPanel({ state }: { state: V3AdminState | null }) {
   const handleDownload = () => {
     if (state?.session_id) {
-      window.open(`http://localhost:8000/api/download-sanction/${state.session_id}`, '_blank');
+      window.open(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/download-sanction/${state.session_id}`, '_blank');
     }
   };
 
