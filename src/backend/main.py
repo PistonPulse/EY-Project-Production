@@ -31,6 +31,7 @@ from typing import Dict, Any, List, Optional
 from contextlib import asynccontextmanager
 from dotenv import load_dotenv
 import asyncio
+import httpx
 import shutil
 import sys
 from pathlib import Path
@@ -452,7 +453,7 @@ async def generate_ai_response(stage: str, session_data: dict) -> Optional[str]:
 
     for idx, key in enumerate(all_keys):
         try:
-            groq_client = Groq(api_key=key)
+            groq_client = Groq(api_key=key, http_client=httpx.Client())
             completion = await asyncio.get_event_loop().run_in_executor(
                 None,
                 lambda: groq_client.chat.completions.create(

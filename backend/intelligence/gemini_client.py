@@ -37,6 +37,7 @@ document, and sanction stages bypass Gemini entirely.
 from __future__ import annotations
 
 import asyncio
+import httpx
 import re
 from typing import Any, Dict, List, Optional
 
@@ -301,7 +302,7 @@ def _get_groq_client():
         return None
 
     try:
-        _groq_client = Groq(api_key=api_key)
+        _groq_client = Groq(api_key=api_key, http_client=httpx.Client())
         logger.info(
             "Groq client initialised | model=%s timeout=%ds",
             settings.GROQ_MODEL_NAME,
